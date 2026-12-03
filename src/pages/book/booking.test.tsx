@@ -26,7 +26,13 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock('../../wix/bookings/services', () => ({ fetchServiceBySlug: mocks.fetchServiceBySlug }))
 vi.mock('../../hooks/bookings/useServices', () => ({
-  useServices: () => ({ services: [service], hasMore: false, loadingMore: false, loadMore: vi.fn(), error: null }),
+  useServices: () => ({
+    services: [service],
+    hasMore: false,
+    loadingMore: false,
+    loadMore: vi.fn(),
+    error: null,
+  }),
 }))
 vi.mock('../../hooks/bookings/useBookingFlow', () => ({ useBookingFlow: () => mocks.flow }))
 
@@ -66,7 +72,10 @@ describe('booking flow', () => {
   it('lists services with price and deposit', async () => {
     renderRoute('/book')
     expect(screen.getByRole('heading', { level: 1, name: 'Choose your look' })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Soft Glam' })).toHaveAttribute('href', '/book/soft-glam')
+    expect(screen.getByRole('link', { name: 'Soft Glam' })).toHaveAttribute(
+      'href',
+      '/book/soft-glam',
+    )
     expect(screen.getByText(/1 hr 15 min · \$125/)).toBeInTheDocument()
     await waitFor(() => expect(document.title).toBe('Book Appointment | Love You, Ci'))
   })
@@ -78,22 +87,29 @@ describe('booking flow', () => {
     // Policy comes first in the document
     expect(policy.compareDocumentPosition(services) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(7)
-    expect(screen.getByText('Books open monthly on the 20th of each month at 5pm.')).toBeInTheDocument()
-    expect(screen.getByText(/2323 Lake Club Drive/)).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Follow Us' })).toHaveAttribute('href', 'https://www.instagram.com/loveyouci')
+    expect(
+      screen.getByText('Books open monthly on the 20th of each month at 5pm.'),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/2727 Lyndon B Johnson Fwy/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Follow Us' })).toHaveAttribute(
+      'href',
+      'https://www.instagram.com/loveyouci',
+    )
   })
 
   it('shows the service header and a disabled Continue until a time is picked', async () => {
     renderRoute('/book/soft-glam')
     expect(await screen.findByRole('heading', { level: 1, name: 'Soft Glam' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: /Continue/ })).toBeDisabled()
-    expect(screen.getByText('2323 Lake Club Drive, Columbus, OH 43232')).toBeInTheDocument()
+    expect(screen.getByText('2727 Lyndon B Johnson Fwy, Dallas, TX 75234')).toBeInTheDocument()
   })
 
   it('shows a not-found state for an unknown service', async () => {
     mocks.fetchServiceBySlug.mockResolvedValue(null)
     renderRoute('/book/nope')
-    expect(await screen.findByRole('heading', { level: 1, name: 'Service not found' })).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Service not found' }),
+    ).toBeInTheDocument()
   })
 
   it('sends the details step back to the calendar when no time is picked', async () => {
@@ -104,7 +120,13 @@ describe('booking flow', () => {
   it('labels the book button with the deposit', async () => {
     mocks.flow = {
       ...baseFlow,
-      selectedSlot: { key: 'k', dayKey: '2026-10-29', label: '10:00 AM', startLocal: '2026-10-29T10:00:00', bookable: true },
+      selectedSlot: {
+        key: 'k',
+        dayKey: '2026-10-29',
+        label: '10:00 AM',
+        startLocal: '2026-10-29T10:00:00',
+        bookable: true,
+      },
       formFields: [{ target: 'email', label: 'Email', type: 'EMAIL', required: true }],
     }
     renderRoute('/book/soft-glam/details')

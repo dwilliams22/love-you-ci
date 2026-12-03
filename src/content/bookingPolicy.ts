@@ -2,8 +2,16 @@
 // added for scanning). Edit wording here, not in components.
 
 export const keyNotes = [
-  { id: 'balance', title: 'Remaining balance', text: 'Balance is to be paid in cash, Zelle, or Apple Pay.' },
-  { id: 'books-open', title: 'When books open', text: 'Books open monthly on the 20th of each month at 5pm.' },
+  {
+    id: 'balance',
+    title: 'Remaining balance',
+    text: 'Balance is to be paid in cash, Zelle, or Apple Pay.',
+  },
+  {
+    id: 'books-open',
+    title: 'When books open',
+    text: 'Books open monthly on the 20th of each month at 5pm.',
+  },
   {
     id: 'off-hours',
     title: 'Earlybird, after-hours & same-day',
@@ -18,8 +26,8 @@ export const businessHours = [
 ] as const
 
 export const studioAddress = {
-  street: '2323 Lake Club Drive',
-  cityLine: 'Columbus, OH 43232',
+  street: '2727 Lyndon B Johnson Fwy',
+  cityLine: 'Dallas, TX 75234',
   note: 'The direct suite number is sent in the confirmation and reminder emails.',
 } as const
 
@@ -89,7 +97,11 @@ export const policyRules: PolicyRule[] = [
   {
     id: 'phone',
     title: 'Phone use',
-    body: [{ text: 'Please be mindful of being on your phone during the appointment. Emergencies are understandable.' }],
+    body: [
+      {
+        text: 'Please be mindful of being on your phone during the appointment. Emergencies are understandable.',
+      },
+    ],
   },
   {
     id: 'clean-face',
